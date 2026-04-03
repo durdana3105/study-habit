@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusTimer Pro - 25/7 Pomodoro Technique</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192x192.png">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-clock"></i> FocusTimer Pro</h1>
+            <p class="subtitle">25/7 Pomodoro Technique - Work Smart, Achieve More</p>
+        </header>
+        
+        <div class="timer-container">
+            <div class="timer-mode work-mode" id="timerMode">
+                <i class="fas fa-briefcase"></i> WORK SESSION
+            </div>
+            
+            <div class="timer-display" id="timerDisplay">
+                25:00
+            </div>
+            
+            <div class="controls">
+                <button class="btn btn-primary" id="startBtn">
+                    <i class="fas fa-play"></i> Start Timer
+                </button>
+                <button class="btn btn-secondary" id="pauseBtn">
+                    <i class="fas fa-pause"></i> Pause
+                </button>
+                <button class="btn btn-secondary" id="resetBtn">
+                    <i class="fas fa-redo"></i> Reset
+                </button>
+                <button class="btn btn-secondary" id="skipBtn">
+                    <i class="fas fa-fast-forward"></i> Skip Session
+                </button>
+            </div>
+            
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="stat-value" id="sessionsCompleted">0</div>
+                    <div class="stat-label">Sessions Completed</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="totalFocusTime">0</div>
+                    <div class="stat-label">Total Focus (min)</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="currentStreak">0</div>
+                    <div class="stat-label">Current Streak</div>
+                </div>
+            </div>
+            
+            <div class="session-history">
+                <h3><i class="fas fa-history"></i> Today's Sessions</h3>
+                <ul id="sessionList">
+                    <li>No sessions completed yet</li>
+                </ul>
+            </div>
+            
+            <div class="technique-info">
+                <h3><i class="fas fa-lightbulb"></i> The 25/7 Pomodoro Technique</h3>
+                <p>• <strong>25 minutes</strong> of focused work without distractions</p>
+                <p>• <strong>5-minute break</strong> after each work session</p>
+                <p>• After <strong>4 sessions</strong>, take a longer <strong>15-30 minute break</strong></p>
+                <p>• This method boosts productivity by balancing intense focus with regular rest periods</p>
+            </div>
+            
+            <div class="settings">
+                <h3><i class="fas fa-cog"></i> Settings</h3>
+                <div class="setting-item">
+                    <label for="workTime">Work Time (minutes):</label>
+                    <input type="number" id="workTime" min="5" max="60" value="25">
+                </div>
+                <div class="setting-item">
+                    <label for="breakTime">Break Time (minutes):</label>
+                    <input type="number" id="breakTime" min="1" max="30" value="5">
+                </div>
+                <div class="setting-item">
+                    <label for="longBreakTime">Long Break Time (minutes):</label>
+                    <input type="number" id="longBreakTime" min="5" max="60" value="15">
+                </div>
+                <button class="btn btn-secondary" id="saveSettings">
+                    <i class="fas fa-save"></i> Save Settings
+                </button>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>FocusTimer Pro &copy; 2023 | Built for maximum productivity | <i class="fas fa-heart" style="color:#e74c3c;"></i></p>
+            <div class="social-links">
+                <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Sound -->
+    <audio id="workCompleteSound" src="https://assets.mixkit.co/sfx/preview/mixkit-alarm-digital-clock-beep-989.mp3" preload="auto"></audio>
+    <audio id="breakCompleteSound" src="https://assets.mixkit.co/sfx/preview/mixkit-correct-answer-tone-2870.mp3" preload="auto"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
